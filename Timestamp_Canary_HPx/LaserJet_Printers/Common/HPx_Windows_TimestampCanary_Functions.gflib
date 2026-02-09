@@ -1,0 +1,646 @@
+﻿using Windows
+using Vision
+using WindowsSample_Script
+
+//Variable file
+using HPx_Windows_Timestamp_Canary_US_Variables.gfvar
+using Timestamp_Canary_Config.gfvar
+
+
+//Launch HPx application function
+Launch_HPX_Application
+{
+   //Launch HPsmart Application
+    Sleep (5)
+    Set Variable (${Serial_No},0)
+    Calculate (${Serial_No}+1,${Serial_No})
+    Pass (${Serial_No})
+    BuiltIn.Save To File (${Time_Stamp_Path},${Serial_No} # Printer Model Name # # ${Printer_Model_Name} # -)
+    Calculate (${Serial_No}+1,${Serial_No})
+    Pass (${Serial_No})
+    BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Hardware Setup Name # # ${Hardware_Setup_Name} # -)
+    Calculate (${Serial_No}+1,${Serial_No})
+    Pass (${Serial_No})
+    BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Happy Path/Unhappy Path # # ${Happy_Unhappy_Path} # -)
+    Calculate (${Serial_No}+1,${Serial_No})
+    Pass (${Serial_No})
+    BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Product Name # # ${Product} # -)
+    Calculate (${Serial_No}+1,${Serial_No})
+    Pass (${Serial_No})
+    BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Stack # # ${Stack} # -)
+    Calculate (${Serial_No}+1,${Serial_No})
+    Pass (${Serial_No})
+    BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Persona # # ${Persona} # -)
+    Calculate (${Serial_No}+1,${Serial_No})
+    Pass (${Serial_No})
+    BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Regions # # ${Script_Running_Region} # -)
+    Calculate (${Serial_No}+1,${Serial_No})
+    Pass (${Serial_No})
+    BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Serial Number # # ${Serial_Number} # -)
+    Calculate (${Serial_No}+1,${Serial_No})
+    Pass (${Serial_No})
+    BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # OS # # ${Platform_OS} # -)
+    Calculate (${Serial_No}+1,${Serial_No})
+    Pass (${Serial_No})
+    Get Time Stamp (${Date},dd MMM yyyy )
+    BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Date Of Setup # # ${Date} # -)
+    Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+    Run Command (cmd.exe /c start HP:,${dummy})
+    Windows.Select Application (${hpapp})
+    Windows.Maximize Window
+    Windows.Capture Screen Shot (Launch HPsmart)
+}
+
+
+//Welcome page
+HPx_Welcome_Page
+{
+     Windows.Select Application (${hpapp})
+     Windows.Wait For Name (${Accept_All_Name},45)
+     Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+     Get Time Difference (${A1},${A2},${A3})
+     //Set Variable (${Serial_No},0)
+     Calculate (${Serial_No}+1,${Serial_No})
+     Pass (${Serial_No})
+     Windows.Capture Screen Shot (${Serial_No}. Launch HPx Application to Welcome Page Accept All.png)
+     BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Launch HPx Application # Welcome Page Accept All # ${A3} # 1)
+     Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+     Windows.Click Name With Mouse (${Accept_All_Name},2)
+}
+ 
+ //Create account 
+Signin_Valueprop
+{
+     Windows.Select Application (${hpapp})
+     Windows.Wait For Name (${Sign_In_Button},45)
+     Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+     Get Time Difference (${A1},${A2},${A3})
+     Calculate (${Serial_No}+1,${Serial_No})
+     Pass (${Serial_No})
+     Mac.Capture Screen Shot (${Serial_No}. Welcome Page Accept All to Sign In.png)
+     BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Welcome Page Accept All # Sign In # ${A3} # 1)
+     Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+     Windows.Click Name With Mouse (${Sign_In_Button})
+     Sleep (20)
+} 
+ 
+ // sign_page
+Continue_As_Guest
+{
+    Windows.Select Application (${hpapp})
+    Windows.Wait For Name (${Continue_As_Guest_Button},60)
+    //Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+    //Get Time Difference (${A1},${A2},${A3})
+    // Calculate (${Serial_No}+1,${Serial_No})
+    // Pass (${Serial_No})
+    // Mac.Capture Screen Shot (${Serial_No}. Welcome Page Accept All to Sign In.png)
+    // BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Welcome Page Accept All # Sign In # ${A3} # 1)
+    // Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+    Windows.Click Name With Mouse (${Continue_As_Guest_Button})
+}
+
+
+//Add printer function
+HPx_Add_Printer
+{
+     Windows.Select Application (${hpapp})
+     Sleep (20)
+    
+     Repeat: 4
+     {
+         Windows.Send Special Key ([TAB])
+     }
+     Sleep (2)
+     Windows.Send Special Key ([ENTER])
+      
+     Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+     Get Time Difference (${A1},${A2},${A3})
+     Calculate (${Serial_No}+1,${Serial_No})
+     Pass (${Serial_No})
+     Windows.Capture Screen Shot (${Serial_No}. Account Mail Verification Page to Add Printer Page.png)
+     BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Account Mail Verification Page # Add Printer Page # ${A3} # 2)
+     Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+     Windows.Wait For Name (${Choose_Printer_Option},50)
+     Windows.Click Name With Mouse (${Choose_Printer_Option})
+     
+     If: Windows.Wait For Name (${Printer_Name},40)
+     {
+        Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+        Get Time Difference (${A1},${A2},${A3})
+        Calculate (${Serial_No}+1,${Serial_No})
+        Pass (${Serial_No})
+        Mac.Capture Screen Shot (${Serial_No}. Add Printer Page to Printer Selection Screen.png)
+        BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Add Printer Page # Printer Selection Screen # ${A3} # 2)
+        Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+        Windows.Click Name With Mouse (${Printer_Name})
+        Pass (Printer found)
+     }
+     Fail:
+     {
+         Windows.Wait For Name (${Search_Again},20)
+         Windows.Click Name With Mouse (${Search_Again})
+         If: Windows.Wait For Name (${Printer_Name},30)
+         {
+             Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+             Get Time Difference (${A1},${A2},${A3})
+             Calculate (${Serial_No}+1,${Serial_No})
+             Pass (${Serial_No})
+             Mac.Capture Screen Shot (${Serial_No}. Add Printer Page to Printer Selection Screen.png)
+             BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Add Printer Page # Printer Selection Screen # ${A3} # 2)
+             Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+             Windows.Click Name With Mouse (${Printer_Name})
+             Pass (Printer found)
+         }
+     }
+ 
+     //Do you want to set up this printer
+     If: Windows.Wait For Name (${Do_you_want_to_set_Heading},50)
+     {
+         Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+         Get Time Difference (${A1},${A2},${A3})
+         Calculate (${Serial_No}+1,${Serial_No})
+         Pass (${Serial_No})
+         Windows.Capture Screen Shot (${Serial_No}. Printer Selection Screen to Connect Printer to Wi-Fi Password Screen.png)
+         BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Printer Selection Screen # Connect Printer to Wi-Fi Password Screen # ${A3} # 1)
+         Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+         Windows.Wait For ID (${Continue_Button_ID},35)
+         Windows.Click ID With Mouse (${Continue_Button_ID})
+     }
+     Fail:
+     {
+         Pass (Screen not found)
+     }
+     
+     
+     //No, Thanks
+     If: Windows.Wait For Name (${No_Thanks_Button},50)
+     {
+         Windows.Click Name With Mouse (${No_Thanks_Button})
+     }
+     
+     //Password screen
+     If: Windows.Wait For ID (${Connect_To_Wifi_Title},60)
+     {
+         Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+         Get Time Difference (${A1},${A2},${A3})
+         Calculate (${Serial_No}+1,${Serial_No})
+         Pass (${Serial_No})
+         Windows.Capture Screen Shot (${Serial_No}. Connect Printer to Wi-Fi Password Screen to Awc Screen Connect to Wifi Page.png)
+         BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Connect Printer to Wi-Fi Password Screen # Awc Screen Connect to Wifi Page # ${A3} # 1)
+         Windows.Wait For ID (${Wifi_Field},10)
+         Windows.Set Text (${Wifi_Field},${Wifi_Password})
+         Windows.Wait For ID (${Continue_Button_ID},35)
+         Windows.Click ID With Mouse (${Continue_Button_ID})
+         
+         Windows.Wait For Name (${Connect_to_Wifi_Heading},25)
+        
+         //I button script which decides based on the printer
+         //here if its control panel printer bot script can not handle it
+         //if it is non control panel printer bot script will be triggered
+          If: Equals IgnoreCase (${Printer_Type},ControlPanel)
+          {
+              Wait For User Confirm (Allow from control panel)
+          }
+          Fail:
+          {
+              Sleep (35)
+              //Press I Button
+              If: Run Command As Admin ("powershell" "-command" python ${Bot_Script_Path},${output})
+              {
+                  Pass (${output})
+              }
+              Fail:
+              {
+                  Wait For User Confirm (Bot failed! manually press i button)
+              }
+          }
+
+         
+         //Printer connected to wifi
+         If: Windows.Wait For Name (${Printer_Connected_Wifi_Heading},200)
+         {
+              Windows.Wait For ID (${Continue_Button_ID},90)
+              Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+              Get Time Difference (${A1},${A2},${A3})
+              Calculate (${Serial_No}+1,${Serial_No})
+              Pass (${Serial_No})
+              Windows.Capture Screen Shot (${Serial_No}. Awc Screen Connect to Wifi Page to Printer Connected to Wi-Fi Page.png)
+              BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Awc Screen Connect to Wifi Page # Printer Connected to Wi-Fi Page # ${A3} # 3)
+              Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+              Windows.Click ID With Mouse (${Continue_Button_ID})
+         }
+          
+         
+      }
+}
+  
+//Printer privacy_Country_Selection_Page
+Printer_Privacy_And_Country_Selection
+{   
+     Windows.Select Application (${hpapp})
+    //Printer Privacy
+     If:   Windows.Wait For Name (${Accept_All_Name},200)
+     {
+          Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+          Get Time Difference (${A1},${A2},${A3})
+          Calculate (${Serial_No}+1,${Serial_No})
+          Pass (${Serial_No})
+          Windows.Capture Screen Shot (${Serial_No}. Printer Connected to Wi-Fi Page to Connected  Printing Services Page.png)
+          BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Printer Connected to Wi-Fi Page #Connected Printing Services Page # ${A3} # 1)
+          Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+          Windows.Click Name With Mouse (${Accept_All_Name})
+     }
+     Fail:
+     {
+         Pass (Printer privacy screen didnt appear) 
+     }   
+       //Country selection 
+     If: Equals IgnoreCase (${Region},India)
+     {
+         Pass (Country selection not applicable for india region!)
+     }
+     Fail:
+     {
+           Windows.Select Application (HP)
+           If:  Windows.Wait For Name (${Country_Selection_Dropdown},200)
+           {
+                 Windows.Click Name With Mouse (${Country_Selection_Dropdown})
+                 Windows.Mouse Hover On Text (${Reference_Country})
+                 //Windows.Click Name (Albania)
+                 Sleep (3)
+                 //Windows.Double Finger Scroll (v,6)
+                 //Sleep (10)
+                 //Windows.Double Finger Scroll (^,3)
+                 Windows.Country Scroll (${Country_To_Be_Selected},v)
+                 Windows.Wait For Name (${Continue_Button_Name},10)
+                 Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+                 Get Time Difference (${A1},${A2},${A3})
+                 Calculate (${Serial_No}+1,${Serial_No})
+                 Pass (${Serial_No})
+                 Windows.Capture Screen Shot (${Serial_No}. Connected Printing Services Page to Country or Region Selector Page.png)
+                 BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Connected Printing Services Page # Country or Region Selector Page # ${A3} # 2)
+                 Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+                 Windows.Click Name With Mouse (${Continue_Button_Name})
+                 //Windows.Country Scroll (United States,^) 
+             }
+             Fail:
+             {
+                 Pass (Country selection page didnt appear)
+             }
+      }
+} 
+
+   
+   
+//Create account page
+Create_Account_Normal_Flow
+{
+     Windows.Select Application (${Default_Browser})
+     Windows.Wait For Name (${Donot_Have_Account},45)
+     Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+     Get Time Difference (${A1},${A2},${A3})
+     Calculate (${Serial_No}+1,${Serial_No})
+     Pass (${Serial_No})
+     Windows.Capture Screen Shot (${Serial_No}. Sign In to Donot have an account Sign UP.png)
+     BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Sign In # Donot have an account Sign UP # ${A3} # 1)
+     Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+     Windows.Click Name With Mouse (${Donot_Have_Account})
+     Windows.Wait For ID (${First_Name_ID},30)
+     Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+     Get Time Difference (${A1},${A2},${A3})
+     Calculate (${Serial_No}+1,${Serial_No})
+     Pass (${Serial_No})
+     Windows.Capture Screen Shot (${Serial_No}. Donot have an account Sign UP or Create Account Button Page to Create Account Details Page.png)
+     BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Donot have an account Sign UP or Create Account Button Page # Create Account Details Page # ${A3} # 1)
+     Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+    
+     Windows.Set Text (${First_Name_ID},${First_Name})
+    //Windows.Send Special Key ([TAB])
+   
+  
+    Windows.Set Text (${Last_Name_ID},${Last_Name})
+    //Windows.Send Special Key ([TAB])
+    
+   
+    Windows.Set Text (${Email_Field},${Email_Address})
+    //Windows.Send Special Key ([TAB])
+   
+    
+    Windows.Set Text (${Password_Field},${Account_Password})
+    Windows.Wait For ID (${Account_Checkbox},10)
+    
+    Windows.Click ID (${Account_Checkbox})
+    
+    Windows.Wait For ID (${Account_Submit_Button},10)
+    Windows.Click ID (${Account_Submit_Button})
+    
+    //Wait For User Confirm (Please Verify the Gmail Account)
+    
+    Sleep (5)
+   
+    //Gmail
+   If: Run Command (python ${Gmail_Script_Path} -e ${Parent_Email} -p ${EmailPassword} -t ${To_Email},${Verification_Code1},300)
+   {
+
+       Pass (${Verification_Code1})
+
+   }
+   Fail:   
+   {
+
+       Wait For User Confirm (Please Verify the Gmail Account)
+
+   }
+   If: Windows.Wait For ID (${Gmail_code}},80)
+   {
+                
+       Windows.Click ID With Mouse (${Gmail_code})
+       Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+       Get Time Difference (${A1},${A2},${A3})
+       Calculate (${Serial_No}+1,${Serial_No})
+       Pass (${Serial_No})
+       Windows.Capture Screen Shot (${Serial_No}. Create Account Details Page to Account Mail Verification Page.png)
+       BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Create Account Details Page #Account Mail Verification Page # ${A3} # 6)
+       Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+       Windows.Send Key (${Verification_Code})
+   }
+   Fail:
+   {
+       Pass (Verification code input text page didn't appears)
+   }
+
+    If: Windows.Wait For ID (${verify_submit_code},60)
+    {
+                
+        Windows.Click ID With Mouse (${verify_submit_code})
+    }
+    Fail:
+    {
+        Pass (verify submit code button didn't appears)
+    }
+    Repeat: 2
+    {
+        Windows.Send Special Key ([TAB])
+        Sleep (2)
+    }
+    Windows.Send Special Key ([ENTER])
+}
+ 
+Create_Account_In_Browser_For_Skip_For_Now_Flow
+{
+     Windows.Select Application (${hpapp})
+     
+     Windows.Wait For Name (${Create_Account_Name},45)
+     Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+     Get Time Difference (${A1},${A2},${A3})
+     Calculate (${Serial_No}+1,${Serial_No})
+     Pass (${Serial_No})
+     Windows.Capture Screen Shot (${Serial_No}. Country or Region Selector Page to Create Account Button Page.png)
+     BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Country or Region Selector Page # Create Account Button Page # ${A3} # 1)
+     Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+     Windows.Click Name With Mouse (${Create_Account_Name})
+     Sleep (20)
+     Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+     Get Time Difference (${A1},${A2},${A3})
+     Calculate (${Serial_No}+1,${Serial_No})
+     Pass (${Serial_No})
+     Windows.Capture Screen Shot (${Serial_No}. Create Account Button Page to Create Account Details Page.png)
+     BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Create Account Button Page # Create Account Details Page # ${A3} # 1)
+     Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+     Windows.Select Application (${Default_Browser})
+     Windows.Wait For ID (${First_Name_ID},30)
+   
+    
+     Windows.Set Text (${First_Name_ID},${First_Name})
+    //Windows.Send Special Key ([TAB])
+   
+  
+    Windows.Set Text (${Last_Name_ID},${Last_Name})
+    //Windows.Send Special Key ([TAB])
+    
+   
+    Windows.Set Text (${Email_Field},${Email_Address})
+    //Windows.Send Special Key ([TAB])
+   
+    
+    Windows.Set Text (${Password_Field},${Account_Password})
+    Windows.Wait For ID (${Account_Checkbox},10)
+    
+    Windows.Click ID (${Account_Checkbox})
+    
+    Windows.Wait For ID (${Account_Submit_Button},10)
+    Windows.Click ID (${Account_Submit_Button})
+    
+    //Wait For User Confirm (Please Verify the Gmail Account)
+    
+    Sleep (5)
+   
+    //Gmail
+   If: Run Command (python ${Gmail_Script_Path} -e ${Parent_Email} -p ${EmailPassword} -t ${To_Email},${Verification_Code1},300)
+   {
+
+       Pass (${Verification_Code1})
+
+   }
+   Fail:   
+   {
+
+       Wait For User Confirm (Please Verify the Gmail Account)
+
+   }
+   If: Windows.Wait For ID (${Gmail_code}},80)
+   {
+                
+       Windows.Click ID With Mouse (${Gmail_code})
+       Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+       Get Time Difference (${A1},${A2},${A3})
+       Calculate (${Serial_No}+1,${Serial_No})
+       Pass (${Serial_No})
+       Windows.Capture Screen Shot (${Serial_No}. Create Account Details Page to Account Mail Verification Page.png)
+       BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Create Account Details Page #Account Mail Verification Page # ${A3} # 6)
+       Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+       Windows.Send Key (${Verification_Code})
+   }
+   Fail:
+   {
+       Pass (Verification code input text page didn't appears)
+   }
+
+    If: Windows.Wait For ID (${verify_submit_code},60)
+    {
+                
+        Windows.Click ID With Mouse (${verify_submit_code})
+    }
+    Fail:
+    {
+        Pass (verify submit code button didn't appears)
+    }
+    Repeat: 2
+    {
+        Windows.Send Special Key ([TAB])
+        Sleep (2)
+    }
+    Windows.Send Special Key ([ENTER])
+
+ }
+
+Printer_Updates
+{
+    Windows.Select Application (${hpapp})
+    If: Windows.Wait For Name (${Printer_Updates_Heading},60)
+    {
+        
+        Windows.Capture Screen Shot (${Notify_Radio_Button})
+        Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+        Get Time Difference (${A1},${A2},${A3})
+        Calculate (${Serial_No}+1,${Serial_No})
+        Pass (${Serial_No})
+        Windows.Capture Screen Shot (${Serial_No}. Account Mail Verification Page to Future Firmware Updates Page.png)
+        BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Account Mail Verification Page # Future Firmware Updates Page # ${A3} # 1)
+        Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+        Windows.Wait For Name (${Notify_Radio_Button},60)
+       
+
+        If:  Windows.Set Radio Button With Name (${Notify_Radio_Button},On)
+        {
+            //Windows.Click Name With Mouse (${Notify})
+            Windows.Wait For Name (${Notify_Radio_Button},60)
+            Windows.Click Name (${Notify_Radio_Button})
+        }
+        Fail:
+        {
+            Vision.Set Target (Windows)
+            Vision.Set Text Grouping (word)
+            Vision.Is Text Exist (Notity)
+            Vision.Click Text (Notity)
+        }
+        Sleep (3)
+        If: Windows.Wait For Name (${Printer_Updates_Apply},60)
+        {
+            Windows.Click Name With Mouse (${Printer_Updates_Apply})
+        }
+        Fail:
+        {
+            Pass (Notify Apply Button didn't appears)
+        }
+    }
+    Fail:
+    {
+        Pass (printer updates not found)
+    } 
+}
+ 
+//Send link
+HPx_SendLink
+{
+    Windows.Select Application (${hpapp})
+    If:  Windows.Wait For Name (${Print_From_Other_Device},45)
+    {
+        Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+        Get Time Difference (${A1},${A2},${A3})
+        Calculate (${Serial_No}+1,${Serial_No})
+        Pass (${Serial_No})
+        Windows.Capture Screen Shot (${Serial_No}. Printer updates page to Print from other devices page.png)
+        BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Printer Updates page # Print from other devices page # ${A3} # 3)
+        Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+        Windows.Wait For ID (${SendLink_ID},25)
+        Windows.Click ID With Mouse (${SendLink_ID})
+    }
+    Fail:
+    {
+        Pass (Sendlink page doesnt exist!)
+    }
+  
+    //Install driver page
+    If: Windows.Wait For ID (${InstallDriver_Heading_ID},15)
+    {
+        Sleep (100)
+        Windows.Wait For Name (${Printers_Scanners_Button_Name},10)
+        Windows.Click Name With Mouse (${Printers_Scanners_Button_Name})
+        Sleep (2)
+        Windows.Select Application (${hpapp})
+        Windows.Wait For ID (${Continue_Button_ID},25)
+        Windows.Click ID With Mouse (${Continue_Button_ID})
+        
+    }
+    Fail:
+    {
+        Pass (Install driver page didnt appear)
+    }
+}
+
+//Lets print
+HPx_Lets_Print
+{
+    
+    Windows.Select Application (${hpapp})
+    //Let's print
+    Windows.Capture Screen Shot (Lets Print)
+    If: Windows.Wait For Name (${Lets_Print_Heading},60)
+    {
+        Get Time Stamp (${A2},MM-dd-yy H:mm:ss)
+        Get Time Difference (${A1},${A2},${A3})
+        Calculate (${Serial_No}+1,${Serial_No})
+        Pass (${Serial_No})
+        Windows.Capture Screen Shot (${Serial_No}. Print from other devices Page to Let's Print page.png)
+        BuiltIn.Append To File (${Time_Stamp_Path},${Serial_No} # Alignmnet Required Page # Let's Print page # ${A3} # 1)
+        Get Time Stamp (${A1},MM-dd-yy H:mm:ss)
+        If: Windows.Wait For ID (${Lets_Print_Button},30)
+        {
+           
+            Windows.Click ID With Mouse (${Lets_Print_Button})
+        }
+    }
+    Fail:
+    {
+        Pass (Setup complete let's print page didn't appears)
+    }
+    Sleep (10)
+    If: Windows.Wait For ID (${Print_Button_ID},70)
+    {
+           
+        Sleep (20)
+        Windows.Click ID With Mouse (${Print_Button_ID})
+    }
+    
+    Sleep (15)
+    //HP Smart Printing Popup
+    If:   Windows.Select Application (HP Smart Printing,20)
+    {
+          If: Windows.Select Child Window With Title (HP Smart Printing)
+          {
+              Pass (Selecting child Window)
+          }
+          Fail:
+          {
+              Pass (Not selecting child Window)
+          }
+          If: Windows.Wait For ID (PrintingToDialog.ui_ContentFrame.PrintButton,20)
+          {
+              Windows.Click ID With Mouse (PrintingToDialog.ui_ContentFrame.PrintButton)
+          }
+          Fail:
+          {
+              Windows.Wait For Name (Print,10)
+              Windows.Click Name (Print)
+              Windows.Click Name With Mouse (Print)
+          }
+    }
+  
+}
+
+Validate_HomeScreen
+{
+      Windows.Select Application (${hpapp})
+      //Devices back button home screen
+      If:   Windows.Wait For Name (${Devices_Back_Button},10)
+      {
+          Windows.Capture Full Screen (Homescreen page!)
+          Pass (Home screen!)
+      }
+      Fail:
+      {
+          Pass (Not in the homescreen!)
+      }
+    
+}

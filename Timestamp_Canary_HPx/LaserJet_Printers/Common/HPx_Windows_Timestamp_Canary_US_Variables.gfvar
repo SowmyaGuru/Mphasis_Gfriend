@@ -1,0 +1,78 @@
+﻿//HPx app name
+
+//Launch_HPX_Application variables
+${hpapp}=HP
+
+//HPx_Welcome_Page variables
+
+${Accept_All_Name}=Accept all
+
+ // sign_page
+ 
+${Continue_As_Guest_Button}=Continue as guest
+${Donot_Have_Account}=Create account
+${Sign_In_Button}=Sign in
+
+
+//Add printer 
+
+${Choose_Printer_Option}=Choose a printer
+${Search_Again}=Search again
+${Do_you_want_to_set_Heading}=Do you want to set up this printer?
+${Continue_Button_ID}=OkBtn
+${No_Thanks_Button}=No\, Thanks
+${Connect_To_Wifi_Title}=ConnectToWifiTitle
+${Wifi_Field}=InputString
+${Connect_to_Wifi_Heading}=Connect to Wi-Fi
+${Printer_Connected_Wifi_Heading}=Printer connected to Wi-Fi
+${Country_Selection_Page}=Set printer country or region
+${Continue_Button_Name}=Continue
+${Country_Selection_Dropdown}=Set printer country or region
+${Reference_Country}=Albania
+${Country_To_Be_Selected}=United States
+
+
+
+//HPx_Create_Account variables
+
+${Create_Account_Name}=Create account
+${First_Name_ID}=firstName
+${First_Name}=Ryan
+${Last_Name_ID}=lastName
+${Last_Name}=Stephen
+${Email_Field}=email
+${Password_Field}=password
+${Account_Password}=Rdl@12345
+${Account_Checkbox}=market
+${Account_Submit_Button}=sign-up-submit
+
+${Google_chrome_cls}=Close
+${Gmail_code}=code
+${verify_submit_code}=submit-code
+
+
+//Printer updates
+
+${Printer_Updates_Heading}=Printer updates
+${Notify_Radio_Button}=Notify
+${Printer_Updates_Apply}=Apply
+
+//Send link
+
+${Print_From_Other_Device}=Want to print from other devices?
+${SendLink_ID}=SendLinkButton
+
+//Lets print
+
+${Lets_Print_Heading}=Let’s print!
+${Lets_Print_Button}=OobeFirstPrintPrintButton
+${Print_Button_ID}=PrintButton
+
+//Install printer driver
+
+${InstallDriver_Heading_ID}=installPrintDriver
+${Printers_Scanners_Button_Name}=Printers & scanners
+
+//Devices back button
+
+${Devices_Back_Button}=Devices

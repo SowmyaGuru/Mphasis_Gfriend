@@ -1,0 +1,43 @@
+﻿//Need to change below variable values based on the our requirement
+${Printer_Model_Name}=HP LaserJet M220DW
+${Hardware_Setup_Name}=HP LaserJet M220DW
+${Happy_Unhappy_Path}=Happy Path
+${Product}=Skyline
+${Stack}=Prod
+${Persona}=Standard
+${Script_Running_Region}=United States
+${Serial_Number}=VNCA312031
+${Platform_OS}=Windows
+
+
+//Browser name could be changed according to the test pc default browser
+${Default_Browser}=Google Chrome
+
+//Printer name
+${Printer_Name}=HP LaserJet M220DW
+
+//Email address
+${Email_Address}=testqa.hsvqa+suresh1+3001@gmail.com
+${To_Email}=testqa.hsvqa+suresh1+3001@gmail.com
+
+//Gmail script directory
+${Gmail_Script_Path}=C:\Users\rdl\Desktop\HPx_Windows_Canary\Normal_Canary_HPx\LaserJet_Printers\Common\Gmail_Code.py
+
+//Parent email address
+${Parent_Email}=testqa.hsvqa@gmail.com
+${EmailPassword}="iwsz tmcs jvyo xdjs"
+//"kvil fldt obau zxup"
+
+
+//Wifi password
+
+${Wifi_Password}=cherry2026
+
+//Bot script path
+
+${Bot_Script_Path}=C:\Users\rdl\Desktop\HPx_Windows_Canary\Normal_Canary_HPx\LaserJet_Printers\Bots\FingerBot_PushButton.py
+
+//Printer type
+${Printer_Type}=Laser Jet
+
+${Time_Stamp_Path}=C:\TestAutomation\log.txt

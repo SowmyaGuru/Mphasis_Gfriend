@@ -1,0 +1,87 @@
+﻿using ../../Common/HPx_Windows_TimestampCanary_Functions.gflib
+
+Skip_Account_Flow
+{
+    If: HPx_Windows_TimestampCanary_Functions.Launch_HPX_Application
+    {
+        Pass (Launch_HPX_Application Passed)
+    }
+    Fail:
+    {
+        Fail (Launch_HPX_Application Failed)
+    }
+    If: HPx_Windows_TimestampCanary_Functions.HPx_Welcome_Page
+    {
+        Pass (HPx_Welcome_Page Passed)
+    }
+    Fail:
+    {
+        Fail (HPx_Welcome_Page Failed)
+    }
+    If: HPx_Windows_TimestampCanary_Functions.Continue_As_Guest
+    {
+        Pass (Continue_As_Guest Passed)
+    }
+    Fail:
+    {
+        Fail (Continue_As_Guest Failed)
+    }
+
+     If: HPx_Windows_TimestampCanary_Functions.HPx_Add_Printer
+    {
+        Pass (HPx_Add_Printer Passed)
+    }
+    Fail:
+    {
+        Fail (HPx_Add_Printer Failed)
+    }
+     If: HPx_Windows_TimestampCanary_Functions.Printer_Privacy_And_Country_Selection
+    {
+        Pass (Printer_Privacy_And_Country_Selection Passed)
+    }
+    Fail:
+    {
+        Fail (Printer_Privacy_And_Country_Selection Failed)
+    }
+    
+     If: HPx_Windows_TimestampCanary_Functions.Create_Account_In_Browser_For_Skip_For_Now_Flow
+    {
+        Pass (Create_Account_In_Browser_For_Skip_For_Now_Flow Passed)
+    }
+    Fail:
+    {
+        Fail (Create_Account_In_Browser_For_Skip_For_Now_Flow Failed)
+    }
+    If: HPx_Windows_TimestampCanary_Functions.Printer_Updates
+    {
+        Pass (Printer_Updates Passed)
+    }
+    Fail:
+    {
+        Fail (Printer_Updates Failed)
+    }
+    If: HPx_Windows_TimestampCanary_Functions.HPx_SendLink
+    {
+        Pass (HPx_SendLink Passed)
+    }
+    Fail:
+    {
+        Fail (HPx_SendLink Failed)
+    }
+    If: HPx_Windows_TimestampCanary_Functions.HPx_Lets_Print
+    {
+        Pass (HPx_Lets_Print Passed)
+    }
+    Fail:
+    {
+        Fail (HPx_Lets_Print Failed)
+    }
+    If: HPx_Windows_TimestampCanary_Functions.Validate_HomeScreen
+    {
+        Pass (Validate_HomeScreen Passed)
+    }
+    Fail:
+    {
+        Fail (Validate_HomeScreen Failed)
+    }
+}
